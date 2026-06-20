@@ -1,0 +1,112 @@
+@import url(./global.css);
+
+/* ─── Section History ─────────────────────────────────── */
+
+.section-history {
+    background-color: var(--color-black);
+    color: var(--color-french-white);
+    font-family: var(--font-family-primary);
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+    padding: 80px 20px 40px;
+}
+
+.history-intro {
+    width: 100%; max-width: 850px;
+    text-align: center;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 20px;
+}
+
+.history-intro h2 { font-size: var(--font-size-h2); font-weight: var(--font-weigth-h2); }
+.history-intro p  { font-size: var(--font-size-body); line-height: 1.8; color: var(--color-gray-3); }
+
+.history-image-wrap { margin-top: 20px; width: 100%; max-width: 480px; }
+.history-image-wrap img { width: 100%; border-radius: 12px; opacity: 0.85; }
+
+.history-ancient,
+.history-medieval,
+.history-modern,
+.history-contemporary {
+    width: 100%; max-width: 850px;
+    background-color: rgba(255,255,255,0.03);
+    padding: 30px; border-radius: 15px;
+    border-left: 5px solid var(--color-french-blue);
+}
+
+.history-card-content { display: flex; align-items: center; gap: 30px; }
+.history-card-content.reverse { flex-direction: row-reverse; }
+
+.history-text { flex: 1; text-align: left; }
+.history-text h3 { font-size: var(--font-size-h3); font-weight: var(--font-weigth-h3); color: var(--color-french-red); margin-bottom: 12px; }
+.history-text p  { font-size: var(--font-size-body); line-height: 1.8; color: var(--color-gray-3); text-align: justify; }
+
+.history-ancient img,
+.history-medieval img,
+.history-modern img,
+.history-contemporary img {
+    width: 260px; height: 200px;
+    object-fit: cover; border-radius: 12px;
+    flex-shrink: 0; opacity: 0.9;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.history-ancient img:hover,
+.history-medieval img:hover,
+.history-modern img:hover,
+.history-contemporary img:hover { opacity: 1; transform: scale(1.03); }
+
+.history-conclusion {
+    max-width: 850px; text-align: center;
+    font-style: italic; color: var(--color-gray-2);
+    font-size: var(--font-size-body); line-height: 1.8;
+}
+
+/* ─── Curiosidades ───────────────────────────────────── */
+
+.curiosity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px; max-width: 1000px;
+    width: 100%; padding: 0 20px;
+}
+
+.curiosity-card {
+    background-color: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 28px 22px;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s, background-color 0.3s;
+    border-bottom: 3px solid var(--color-french-blue);
+}
+
+.curiosity-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-french-red);
+    background-color: rgba(255,255,255,0.07);
+}
+
+.curiosity-icon { font-size: 38px; margin-bottom: 14px; }
+.curiosity-card h3 { font-size: var(--font-size-h4); font-weight: var(--font-weigth-h3); color: var(--color-french-white); margin-bottom: 10px; }
+.curiosity-card p  { font-size: var(--font-size-caption); color: var(--color-gray-3); line-height: 1.7; }
+
+/* ─── Responsividade ─────────────────────────────────── */
+
+@media (max-width: 900px) {
+    .history-card-content,
+    .history-card-content.reverse { flex-direction: column; }
+
+    .history-ancient img,
+    .history-medieval img,
+    .history-modern img,
+    .history-contemporary img { width: 100%; height: 220px; }
+
+    .curiosity-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+    .section-history { padding: 50px 16px; }
+    .curiosity-grid { grid-template-columns: 1fr; }
+    .history-image-wrap { max-width: 100%; }
+}

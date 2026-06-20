@@ -1,0 +1,481 @@
+@import url(./global.css);
+
+/* Main */
+
+main {
+    background: linear-gradient(135deg, var(--color-black) 0%, #1a1a2e 100%);
+    color: var(--color-french-white);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 0;
+    gap: 50px;
+    border-bottom: 2px solid var(--color-french-red);
+    min-height: 60vh;
+    position: relative;
+    overflow: hidden;
+}
+
+main::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 85, 164, 0.1) 0%, transparent 70%);
+    animation: pulse 15s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.france-main-text {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+    width: 550px;
+    align-items: center;
+    transform: scale(1);
+    z-index: 1;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards 0.3s;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.france-main-text h1 {
+    font-size: 2.5rem;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.france-main-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-gray-3);
+}
+
+.discover-text-h1 {
+    color: var(--color-baby-blue);
+    animation: colorChange 3s ease-in-out infinite;
+}
+
+@keyframes colorChange {
+    0%, 100% { color: var(--color-baby-blue); }
+    50% { color: var(--color-french-blue); }
+}
+
+.france-main-image {
+    z-index: 1;
+    opacity: 0;
+    animation: fadeInRight 1s ease forwards 0.6s;
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.france-main-image img {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 85, 164, 0.3);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.france-main-image img:hover {
+    transform: scale(1.05) translateY(-10px);
+    box-shadow: 0 30px 80px rgba(0, 85, 164, 0.5);
+}
+
+/* Section Knowing the France */
+
+.section-knowing-france {
+    background-color: var(--color-black);
+    color: var(--color-french-white);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weigth-body);
+    padding: 50px 0px;
+    border-bottom: 2px solid var(--color-french-red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 75px;
+}
+
+.knowing-intro-text {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 875px;
+    gap: 30px;
+    transform: scale(1);
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.knowing-intro-text.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.knowing-intro-text h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.knowing-intro-text h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-french-blue), var(--color-french-red));
+    border-radius: 2px;
+}
+
+.knowing-culture-text,
+.knowing-story-text,
+.knowing-scenery-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+    width: 875px;
+    flex-direction: row;
+    transform: scale(1);
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.knowing-culture-text.visible,
+.knowing-story-text.visible,
+.knowing-scenery-text.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.knowing-culture-text:hover,
+.knowing-story-text:hover,
+.knowing-scenery-text:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(0, 85, 164, 0.3);
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+.knowing-culture-text h3,
+.knowing-story-text h3,
+.knowing-scenery-text h3 {
+    font-size: 1.8rem;
+    font-weight: var(--font-weigth-h3);
+    color: var(--color-french-red);
+    margin-bottom: 15px;
+}
+
+.knowing-culture-text p,
+.knowing-story-text p,
+.knowing-scenery-text p {
+    line-height: 1.8;
+    color: var(--color-gray-3);
+}
+
+.knowing-culture-text img,
+.knowing-story-text img,
+.knowing-scenery-text img {
+    border-radius: 15px;
+    height: 300px;
+    width: 300px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.knowing-culture-text img:hover,
+.knowing-story-text img:hover,
+.knowing-scenery-text img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 85, 164, 0.4);
+}
+
+.knowing-story-text {
+    flex-direction: row-reverse;
+    transform: scale(1.2);
+}
+
+.knowing-story-text h3 {
+    font-family: var(--font-weigth-h3);
+    font-weight: var(--font-weigth-h3);
+}
+
+.knowing-story-text img {
+    border-radius: 15px;
+    height: 375px;
+    width: 375px;
+}
+
+.knowing-scenery-text {
+    flex-direction: row;
+    transform: scale(1.2);
+}
+
+.knowing-scenery-text h3 {
+    font-family: var(--font-weigth-h3);
+    font-weight: var(--font-weigth-h3);
+}
+
+.knowing-scenery-text img {
+    border-radius: 15px;
+    height: 375px;
+    width: 375px;
+}
+
+.knowing-actually-text {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 875px;
+    gap: 30px;
+    transform: scale(1);
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(0, 85, 164, 0.1), rgba(239, 65, 53, 0.1));
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.knowing-actually-text.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.knowing-actually-text p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: var(--color-french-white);
+    font-style: italic;
+}
+
+/* Section Photos */
+
+.section-photos {
+    background-color: var(--color-black);
+    color: var(--color-french-white);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weigth-body);
+    padding: 80px 200px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.france-photo-list ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 250px);
+    gap: 65px;
+    width: 90%;
+    margin: 0 auto;
+    list-style: none;
+}
+
+.france-photo-list li {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.france-photo-list li.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.france-photo-list li:hover {
+    transform: scale(1.08) translateY(-10px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+}
+
+.france-photo-list img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.france-photo-list li:hover img {
+    box-shadow: 0 20px 50px rgba(0, 85, 164, 0.5);
+}
+
+.france-photo-list a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.france-photo-list p {
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-french-white);
+    transition: color 0.3s ease;
+}
+
+.france-photo-list li:hover p {
+    color: var(--color-french-blue);
+}
+
+.france-photo-list h2 {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weigth-h2);
+}
+
+/* Footer extras */
+
+.footer-title h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.footer-credits h4 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--color-french-red);
+}
+
+.credits {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.credits li {
+    margin: 8px 0;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.credits li:hover {
+    color: var(--color-french-blue);
+    transform: translateY(-2px);
+}
+
+
+
+/* ─── Responsividade ──────────────────────────────────── */
+
+@media (max-width: 900px) {
+    main {
+        flex-direction: column;
+        padding: 40px 20px;
+        gap: 30px;
+    }
+
+    .france-main-text {
+        width: 100%;
+        transform: scale(1);
+    }
+
+    .france-main-text h1 {
+        width: 100%;
+        font-size: 2rem;
+    }
+
+    .france-main-image img {
+        width: 300px;
+        height: 300px;
+    }
+
+    .knowing-intro-text,
+    .knowing-culture-text,
+    .knowing-story-text,
+    .knowing-scenery-text,
+    .knowing-actually-text {
+        width: 100%;
+        max-width: 500px;
+        transform: scale(1);
+    }
+
+    .knowing-culture-text,
+    .knowing-story-text,
+    .knowing-scenery-text {
+        flex-direction: column;
+    }
+
+    .knowing-culture-text img,
+    .knowing-story-text img,
+    .knowing-scenery-text img {
+        width: 100%;
+        height: 250px;
+    }
+
+    .section-photos {
+        padding: 60px 20px;
+    }
+
+    .france-photo-list ul {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+
+}
+
+@media (max-width: 560px) {
+    .france-main-text h1 {
+        font-size: 1.5rem;
+    }
+
+    .france-main-image img {
+        width: 250px;
+        height: 250px;
+    }
+
+    .france-photo-list ul {
+        grid-template-columns: 1fr;
+    }
+
+    .knowing-intro-text h2 {
+        font-size: 1.5rem;
+    }
+}
